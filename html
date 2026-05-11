@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Animation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#020617,#0f172a,#1e1b4b,#312e81);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* PARTICLES */
+.particle{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:white;
+    opacity:0.5;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* GLASS CARD */
+.card{
+    position:relative;
+    width:380px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.15);
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+    animation:cardFloat 4s ease-in-out infinite;
+    z-index:2;
+}
+
+@keyframes cardFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.title{
+    font-size:45px;
+    color:white;
+    font-weight:700;
+    letter-spacing:2px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #38bdf8;
+    }
+    to{
+        text-shadow:
+        0 0 20px #60a5fa,
+        0 0 40px #8b5cf6,
+        0 0 60px #ec4899;
+    }
+}
+
+.subtitle{
+    margin-top:15px;
+    color:#dbeafe;
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:30px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(90deg,#06b6d4,#3b82f6,#8b5cf6,#ec4899);
+    background-size:300%;
+    animation:gradient 5s linear infinite;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(59,130,246,0.6);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:
+    0 0 20px #3b82f6,
+    0 0 40px #8b5cf6,
+    0 0 60px #ec4899;
+}
+
+@keyframes gradient{
+    0%{
+        background-position:0%;
+    }
+    100%{
+        background-position:300%;
+    }
+}
+
+/* BUTTON EFFECT */
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.3);
+    transform:skewX(-30deg);
+}
+
+.btn:hover::before{
+    animation:shine 1s;
+}
+
+@keyframes shine{
+    100%{
+        left:150%;
+    }
+}
+
+/* NEON RING */
+.ring{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border:2px solid rgba(255,255,255,0.08);
+    border-radius:50%;
+    animation:rotate 20s linear infinite;
+}
+
+.ring::before{
+    content:'';
+    position:absolute;
+    top:-8px;
+    left:50%;
+    width:15px;
+    height:15px;
+    background:#38bdf8;
+    border-radius:50%;
+    box-shadow:0 0 20px #38bdf8;
+}
+
+@keyframes rotate{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ring"></div>
+
+<!-- PARTICLES -->
+<script>
+for(let i=0;i<40;i++){
+    let particle=document.createElement('div');
+    particle.classList.add('particle');
+
+    particle.style.left=Math.random()*100+'vw';
+    particle.style.animationDuration=(5+Math.random()*10)+'s';
+    particle.style.opacity=Math.random();
+
+    document.body.appendChild(particle);
+}
+</script>
+
+<!-- CARD -->
+<div class="card">
+
+    <h1 class="title">WELCOME</h1>
+
+    <p class="subtitle">
+        Website animasi modern dengan efek neon,
+        glassmorphism, particle, dan background bergerak 🚀
+    </p>
+
+    <button class="btn">
+        Mulai Sekarang
+    </button>
+
+</div>
+
+</body>
+</html>
